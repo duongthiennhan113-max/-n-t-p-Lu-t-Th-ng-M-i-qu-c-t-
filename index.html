@@ -16,9 +16,11 @@ h1{font-size:22px}p{color:#71809a;line-height:1.6}
 <script>
 (async()=>{
  try{
-  const names=['quiz-part-1.txt','quiz-part-2.txt','quiz-part-3.txt','quiz-part-4.txt'];
+  const names=['quiz-part-1.txt','quiz-part-2.txt','quiz-part-3a.txt','quiz-part-3b.txt','quiz-part-4.txt','quiz-part-5.txt','quiz-part-6.txt','quiz-part-6b.txt','quiz-part-7.txt','quiz-part-8.txt'];
   const parts=await Promise.all(names.map(async name=>{const r=await fetch('./'+name);if(!r.ok)throw new Error('Không tải được '+name);return r.text()}));
-  const raw=atob(parts.join('').replace(/\s/g,''));
+  const encoded=parts.join('').replace(/\s/g,'');
+  if(encoded.length!==66120)throw new Error('Dữ liệu tải chưa đầy đủ ('+encoded.length+' ký tự). Hãy tải lại trang.');
+  const raw=atob(encoded);
   const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
   if(!('DecompressionStream' in window))throw new Error('Trình duyệt chưa hỗ trợ giải nén dữ liệu. Hãy mở bằng Chrome, Edge hoặc Safari phiên bản mới.');
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
