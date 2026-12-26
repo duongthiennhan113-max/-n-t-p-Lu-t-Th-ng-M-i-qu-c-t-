@@ -1,40 +1,52 @@
-LTMQT — Góc ôn tập
-LTMQTGÓC ÔN TẬP
-Ôn tập theo tài liệu học phần
-Nộp bài ↗
-STUDY • PRACTICE • REPEAT
-Chinh phục
-Luật Thương mại quốc tế
-Không gian ôn tập trắc nghiệm được tổng hợp từ ngân hàng câu hỏi, đề thi, bài tập và slide bài giảng của học phần. Chọn một chế độ, bắt đầu luyện tập và xem kết quả ngay sau từng câu.
-227 câu hỏiXáo trộn mỗi lượtGiải đáp tức thì
-✦✧✦
-Bắt đầu một lượt ôn tập
-Chọn số lượng câu hỏi bạn muốn làm. Hệ thống sẽ tự động xáo trộn câu hỏi và thứ tự phương án.
-📝
-CHỌN ĐỘ DÀI BÀI ÔN
-✓20 câuKhởi động nhanh
-✓40 câuLuyện tập tiêu chuẩn
-✓100 câuÔn tập chuyên sâu
-✓Tất cả câuToàn bộ ngân hàng
-↗Đáp án sẽ hiện ngay sau khi chọn.
-Kết quả của mỗi lượt chỉ hiển thị trên thiết bị đang làm bài.
-Bắt đầu làm bài →
-Nội dung được biên soạn từ các tài liệu học phần đã cung cấp. Các câu hỏi định nghĩa bổ sung chỉ sử dụng nội dung trong slide bài giảng.
-Câu 1 / 40
-Đã trả lời 0Còn 40
-CÂU 01Nền tảng và WTO
-← Câu trướcCâu tiếp theo →
-Bạn có thể nộp bài bằng nút màu đỏ ở góc trên bên phải.
-YOUR RESULT
-Bạn đã hoàn thành!
-0/40SỐ CÂU ĐÚNG
-ĐÚNG0
-SAI0
-CHƯA TRẢ LỜI0
-Các câu trả lời chưa chính xác
-Các câu chưa trả lời
-Làm lượt mới ↻
-LTMQT • Góc ôn tập · Thiết kế cho mục đích tự học và ôn tập học phần
-Nộp bài ngay?
-Bạn có chắc muốn kết thúc lượt làm bài này?
-Tiếp tục làmNộp bài
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10264d">
+<title>Góc ôn tập Luật Thương mại quốc tế</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,#d7edff 0,transparent 32%),radial-gradient(circle at 88% 82%,#dce8ff 0,transparent 30%),linear-gradient(145deg,#f3f9ff,#fff 55%,#eaf2ff);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:#122b52}
+main{width:min(560px,100%);padding:34px 32px;background:#ffffffed;border:1px solid #dce8f5;border-radius:28px;box-shadow:0 22px 70px #1738651a;text-align:center}
+.mascot{font-size:48px;margin-bottom:8px;filter:drop-shadow(0 5px 5px #aac9e9)}h1{font-size:23px;line-height:1.3;margin:8px 0;color:#10264d}p{color:#71809a;margin:10px 0 22px}.track{height:9px;border-radius:99px;background:#e8f0fa;overflow:hidden}.fill{height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#9ec8fa,#274f87);animation:load 1.6s ease-in-out infinite alternate}@keyframes load{to{width:92%}}#status{margin-top:14px;font-size:13px;color:#7085a5}
+</style>
+</head>
+<body>
+<main>
+ <div class="mascot" aria-hidden="true">📘 🐳</div>
+ <h1>Góc ôn tập Luật Thương mại quốc tế</h1>
+ <p>Đang chuẩn bị ngân hàng câu hỏi cho bạn. Vui lòng giữ nguyên trang trong giây lát.</p>
+ <div class="track"><div class="fill"></div></div>
+ <div id="status">Đang tải dữ liệu học tập…</div>
+</main>
+<script>
+(async()=>{
+ const names=["payload-01.txt","payload-02.txt","payload-03.txt","payload-04.txt","payload-05.txt","payload-11.txt","payload-12.txt","payload-13.txt","payload-14.txt","payload-15.txt","payload-16.txt","payload-17.txt","payload-18.txt","payload-19.txt","payload-20.txt"];
+ const status=document.getElementById("status");
+ try{
+  const parts=await Promise.all(names.map(async name=>{
+   const response=await fetch("./"+name,{cache:"no-store"});
+   if(!response.ok) throw new Error("Không tải được dữ liệu "+name);
+   return response.text();
+  }));
+  const encoded=parts.join("").replace(/\s/g,"");
+  if(encoded.length!==66120) throw new Error("Dữ liệu tải chưa đầy đủ ("+encoded.length+"/66120). Hãy tải lại trang.");
+  const binary=atob(encoded);
+  const bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
+  if(!("DecompressionStream" in window)) throw new Error("Trình duyệt chưa hỗ trợ giải nén dữ liệu. Hãy mở bằng Chrome, Edge hoặc Safari phiên bản mới.");
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const html=await new Response(stream).text();
+  if(!html.includes("EMBEDDED_QUESTIONS")) throw new Error("Dữ liệu quiz không hợp lệ.");
+  document.open();
+  document.write(html);
+  document.close();
+ }catch(error){
+  status.textContent="Không thể mở quiz: "+error.message;
+  status.style.color="#b42332";
+  console.error(error);
+ }
+})();
+</script>
+</body>
+</html>
