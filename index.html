@@ -1,32 +1,40 @@
-<!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Đang mở quiz Luật Thương mại quốc tế…</title>
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(145deg,#e7f3ff,#fff,#eaf2ff);font:16px system-ui;color:#10264d}
-main{max-width:520px;margin:24px;padding:28px 30px;background:#fff;border:1px solid #e2eaf4;border-radius:24px;box-shadow:0 18px 55px #1a37611c;text-align:center}
-h1{font-size:22px}p{color:#71809a;line-height:1.6}
-</style>
-</head>
-<body>
-<main><h1>Đang chuẩn bị không gian ôn tập</h1><p>Quiz Luật Thương mại quốc tế đang được tải. Vui lòng giữ nguyên trang này trong giây lát.</p><p id="status">Đang tải dữ liệu câu hỏi…</p></main>
-<script>
-(async()=>{
- try{
-  const names=['quiz-part-1.txt','quiz-part-2.txt','quiz-part-3a.txt','quiz-part-3b.txt','quiz-part-4.txt','quiz-part-5.txt','quiz-part-6.txt','quiz-part-6b.txt','quiz-part-7.txt','quiz-part-8.txt'];
-  const parts=await Promise.all(names.map(async name=>{const r=await fetch('./'+name);if(!r.ok)throw new Error('Không tải được '+name);return r.text()}));
-  const encoded=parts.join('').replace(/\s/g,'');
-  if(encoded.length!==66120)throw new Error('Dữ liệu tải chưa đầy đủ ('+encoded.length+' ký tự). Hãy tải lại trang.');
-  const raw=atob(encoded);
-  const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
-  if(!('DecompressionStream' in window))throw new Error('Trình duyệt chưa hỗ trợ giải nén dữ liệu. Hãy mở bằng Chrome, Edge hoặc Safari phiên bản mới.');
-  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const html=await new Response(stream).text();
-  document.open();document.write(html);document.close();
- }catch(e){document.getElementById('status').textContent='Không thể tải quiz: '+e.message;console.error(e)}
-})();
-</script>
-</body></html>
+LTMQT — Góc ôn tập
+LTMQTGÓC ÔN TẬP
+Ôn tập theo tài liệu học phần
+Nộp bài ↗
+STUDY • PRACTICE • REPEAT
+Chinh phục
+Luật Thương mại quốc tế
+Không gian ôn tập trắc nghiệm được tổng hợp từ ngân hàng câu hỏi, đề thi, bài tập và slide bài giảng của học phần. Chọn một chế độ, bắt đầu luyện tập và xem kết quả ngay sau từng câu.
+227 câu hỏiXáo trộn mỗi lượtGiải đáp tức thì
+✦✧✦
+Bắt đầu một lượt ôn tập
+Chọn số lượng câu hỏi bạn muốn làm. Hệ thống sẽ tự động xáo trộn câu hỏi và thứ tự phương án.
+📝
+CHỌN ĐỘ DÀI BÀI ÔN
+✓20 câuKhởi động nhanh
+✓40 câuLuyện tập tiêu chuẩn
+✓100 câuÔn tập chuyên sâu
+✓Tất cả câuToàn bộ ngân hàng
+↗Đáp án sẽ hiện ngay sau khi chọn.
+Kết quả của mỗi lượt chỉ hiển thị trên thiết bị đang làm bài.
+Bắt đầu làm bài →
+Nội dung được biên soạn từ các tài liệu học phần đã cung cấp. Các câu hỏi định nghĩa bổ sung chỉ sử dụng nội dung trong slide bài giảng.
+Câu 1 / 40
+Đã trả lời 0Còn 40
+CÂU 01Nền tảng và WTO
+← Câu trướcCâu tiếp theo →
+Bạn có thể nộp bài bằng nút màu đỏ ở góc trên bên phải.
+YOUR RESULT
+Bạn đã hoàn thành!
+0/40SỐ CÂU ĐÚNG
+ĐÚNG0
+SAI0
+CHƯA TRẢ LỜI0
+Các câu trả lời chưa chính xác
+Các câu chưa trả lời
+Làm lượt mới ↻
+LTMQT • Góc ôn tập · Thiết kế cho mục đích tự học và ôn tập học phần
+Nộp bài ngay?
+Bạn có chắc muốn kết thúc lượt làm bài này?
+Tiếp tục làmNộp bài
