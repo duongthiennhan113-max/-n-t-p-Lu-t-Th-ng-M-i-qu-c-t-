@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Đang mở quiz Luật Thương mại quốc tế…</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(145deg,#e7f3ff,#fff,#eaf2ff);font:16px system-ui;color:#10264d}
+main{max-width:520px;margin:24px;padding:28px 30px;background:#fff;border:1px solid #e2eaf4;border-radius:24px;box-shadow:0 18px 55px #1a37611c;text-align:center}
+h1{font-size:22px}p{color:#71809a;line-height:1.6}
+</style>
+</head>
+<body>
+<main><h1>Đang chuẩn bị không gian ôn tập</h1><p>Quiz Luật Thương mại quốc tế đang được tải. Vui lòng giữ nguyên trang này trong giây lát.</p><p id="status">Đang tải dữ liệu câu hỏi…</p></main>
+<script>
+(async()=>{
+ try{
+  const names=['quiz-part-1.txt','quiz-part-2.txt','quiz-part-3.txt','quiz-part-4.txt'];
+  const parts=await Promise.all(names.map(async name=>{const r=await fetch('./'+name);if(!r.ok)throw new Error('Không tải được '+name);return r.text()}));
+  const raw=atob(parts.join('').replace(/\s/g,''));
+  const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+  if(!('DecompressionStream' in window))throw new Error('Trình duyệt chưa hỗ trợ giải nén dữ liệu. Hãy mở bằng Chrome, Edge hoặc Safari phiên bản mới.');
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const html=await new Response(stream).text();
+  document.open();document.write(html);document.close();
+ }catch(e){document.getElementById('status').textContent='Không thể tải quiz: '+e.message;console.error(e)}
+})();
+</script>
+</body></html>
